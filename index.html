@@ -1,0 +1,32 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Coffee Rating App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>☕ Coffee Rating</h1>
+        <p>Discover your favourite coffee and vote for it!</p>
+    </header>
+
+    <main class="container">
+        {% for coffee in coffees %}
+        <div class="card">
+            <div class="coffee-icon">☕</div>
+            <h2>{{ coffee.name }}</h2>
+            <p>{{ coffee.description }}</p>
+
+            <div class="votes">
+                ❤️ {{ coffee.votes }} Votes
+            </div>
+
+            <form action="{{ url_for('vote', coffee_id=coffee.id) }}" method="POST">
+                <button type="submit">Vote Now</button>
+            </form>
+        </div>
+        {% endfor %}
+    </main>
+</body>
+</html>
